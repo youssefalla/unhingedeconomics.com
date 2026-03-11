@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thank You — Unhinged Economics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --bg: #08010f;
+      --pink: #FF0080;
+      --blue: #8B00FF;
+      --purple: #C040FF;
+      --white: #f5f0ff;
+      --muted: rgba(255,180,220,0.5);
+      --glass: rgba(255,0,128,0.04);
+      --glass-border: rgba(255,0,128,0.12);
+      --glass-hover: rgba(255,0,128,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* BG ORBS */
+    .bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.35; animation: drift 20s ease-in-out infinite; }
+    .orb1 { width:600px; height:600px; background:radial-gradient(circle,#8B00FF,transparent); top:-200px; left:-200px; animation-delay:0s; }
+    .orb2 { width:500px; height:500px; background:radial-gradient(circle,#C040FF,transparent); top:30%; right:-150px; animation-delay:-7s; }
+    .orb3 { width:400px; height:400px; background:radial-gradient(circle,#FF0080,transparent); bottom:10%; left:20%; animation-delay:-14s; }
+    @keyframes drift {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(40px,-60px) scale(1.08); }
+      66% { transform: translate(-30px,40px) scale(0.95); }
+    }
+    .grid-overlay {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,0,128,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,0,128,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* MAIN WRAPPER */
+    .wrapper {
+      position: relative; z-index: 1;
+      max-width: 680px; width: 100%;
+      display: flex; flex-direction: column; align-items: center; gap: 32px;
+    }
+
+    /* SUCCESS ICON */
+    .success-icon {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,0,128,0.15), rgba(139,0,255,0.15));
+      border: 1px solid rgba(255,0,128,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px;
+      box-shadow: 0 0 60px rgba(255,0,128,0.2);
+      animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* HEADING */
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .grad { background: linear-gradient(135deg, #FF0080, #8B00FF, #C040FF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 500px;
+    }
+
+    /* IMPORTANT NOTICE */
+    .notice {
+      background: rgba(255,0,128,0.06);
+      border: 1px solid rgba(255,0,128,0.2);
+      border-radius: 16px;
+      padding: 20px 24px;
+      width: 100%;
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .notice-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+    .notice-text { font-size: 14px; line-height: 1.7; color: var(--white); }
+    .notice-text strong { color: #FF0080; font-weight: 600; }
+
+    /* PLAN CARD */
+    .plan-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 32px;
+      width: 100%;
+    }
+    .plan-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #FF0080;
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 20px;
+    }
+    .plan-label::before { content:''; width:24px; height:1px; background:#FF0080; opacity:0.6; }
+
+    .plan-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px; font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    /* LINKS LIST */
+    .links-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .link-item {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,0,128,0.1);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--white);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .link-item:hover {
+      background: rgba(255,0,128,0.08);
+      border-color: rgba(255,0,128,0.3);
+      transform: translateX(4px);
+      box-shadow: 0 0 20px rgba(255,0,128,0.08);
+    }
+    .link-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,0,128,0.2), rgba(139,0,255,0.2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .link-info { flex: 1; }
+    .link-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+    .link-desc { font-size: 12px; color: var(--muted); }
+    .link-arrow { color: #FF0080; font-size: 16px; opacity: 0.7; transition: opacity 0.2s; }
+    .link-item:hover .link-arrow { opacity: 1; }
+
+    /* HIDDEN PLANS */
+    .plan-section { display: none; width: 100%; }
+    .plan-section.active { display: block; }
+
+    /* STEPS */
+    .steps {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 28px 32px;
+      width: 100%;
+    }
+    .steps-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px; font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+    .step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #FF0080, #8B00FF);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #fff;
+    }
+    .step-text { font-size: 14px; line-height: 1.6; color: var(--muted); padding-top: 4px; }
+    .step-text strong { color: var(--white); }
+
+    /* FOOTER */
+    .footer-note {
+      font-size: 12px; color: rgba(255,180,220,0.35);
+      text-align: center;
+    }
+
+    /* PLAN SELECTOR (hidden, controlled by URL param) */
+    .plan-selector {
+      display: flex; gap: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 6px;
+    }
+    .plan-btn {
+      padding: 8px 20px; border-radius: 10px; border: none;
+      font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.3s; color: var(--muted);
+      background: transparent; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .plan-btn.active {
+      background: linear-gradient(135deg, #FF0080, #8B00FF);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(255,0,128,0.3);
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<div class="wrapper">
+
+  <!-- SUCCESS ICON -->
+  <div class="success-icon">🎉</div>
+
+  <!-- HEADING -->
+  <div>
+    <h1>Payment <span class="grad">Confirmed!</span></h1>
+  </div>
+  <p class="subtitle">Welcome to the family! Your premium content is ready. Follow the steps below to access your videos.</p>
+
+  <!-- IMPORTANT NOTICE -->
+  <div class="notice">
+    <div class="notice-icon">⚠️</div>
+    <div class="notice-text">
+      <strong>Important:</strong> The Google Drive links below are <strong>request-only</strong>. Click the link and press <strong>"Request Access"</strong> — we'll approve your request within a few hours. Make sure you're signed into your Google account before clicking.
+    </div>
+  </div>
+
+  <!-- PLAN BADGE (read-only, no switching) -->
+  <div id="plan-badge" style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,0,128,0.06);border:1px solid rgba(255,0,128,0.2);border-radius:100px;padding:9px 24px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#FF0080;letter-spacing:0.08em;text-transform:uppercase;">
+    <span style="width:7px;height:7px;border-radius:50%;background:#FF0080;box-shadow:0 0 8px #FF0080;animation:blink 2s ease-in-out infinite;display:inline-block;"></span>
+    <span id="badge-label">PRO VIRAL VAULT</span>
+  </div>
+  <style>@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 8px #FF0080}50%{opacity:0.3;box-shadow:none}}</style>
+
+  <!-- STARTER PLAN -->
+  <div class="plan-section" id="plan-starter">
+    <div class="plan-card">
+      <div class="plan-label">Your Downloads</div>
+      <div class="plan-title">⚡ Starter Pack — Your Content</div>
+      <div class="links-list">
+        <a class="link-item" href="https://drive.google.com/drive/folders/1SrTh0WzVMTzNIVtjaPuI3bRl8kzqTSZl?usp=drive_link" target="_blank">
+          <div class="link-icon">🎬</div>
+          <div class="link-info">
+            <div class="link-name">500+ Premium Luxury Clips</div>
+            <div class="link-desc">4K cinematic quality · Commercial license</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1eUDPxCCTO1JuMqqBg4TGoxvWEZd3t3aV" target="_blank">
+          <div class="link-icon">✨</div>
+          <div class="link-info">
+            <div class="link-name">Clips</div>
+            <div class="link-desc">Download everything · Use it across all your content</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRO PLAN -->
+  <div class="plan-section" id="plan-pro">
+    <div class="plan-card">
+      <div class="plan-label">Your Downloads</div>
+      <div class="plan-title">🚀 Pro Viral Vault — Your Content</div>
+      <div class="links-list">
+        <a class="link-item" href="https://drive.google.com/drive/folders/1eUDPxCCTO1JuMqqBg4TGoxvWEZd3t3aV?usp=drive_link" target="_blank">
+          <div class="link-icon">🎬</div>
+          <div class="link-info">
+            <div class="link-name">Premium Luxury Clips — Pack 1</div>
+            <div class="link-desc">4K cinematic quality · Commercial license</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1SrTh0WzVMTzNIVtjaPuI3bRl8kzqTSZl?usp=drive_link" target="_blank">
+          <div class="link-icon">🎥</div>
+          <div class="link-info">
+            <div class="link-name">Premium Luxury Clips — Pack 2</div>
+            <div class="link-desc">4K cinematic quality · Commercial license</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1DHYjtPCOqJIojzfpSlL-rzMYGYbSYRBT?usp=drive_link" target="_blank">
+          <div class="link-icon">✨</div>
+          <div class="link-info">
+            <div class="link-name">Bonus Content Pack</div>
+            <div class="link-desc">Animations · Reels · Hooks</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1f1fb-bR8qgLaP44Nj-5La96dSheJTlxd?usp=drive_link" target="_blank">
+          <div class="link-icon">📘</div>
+          <div class="link-info">
+            <div class="link-name">Blueprint to Go Viral</div>
+            <div class="link-desc">Your complete viral strategy guide</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELITE PLAN -->
+  <div class="plan-section" id="plan-elite">
+    <div class="plan-card">
+      <div class="plan-label">Your Downloads</div>
+      <div class="plan-title">👑 Elite License — Your Content</div>
+      <div class="links-list">
+        <a class="link-item" href="https://drive.google.com/drive/folders/1eUDPxCCTO1JuMqqBg4TGoxvWEZd3t3aV?usp=drive_link" target="_blank">
+          <div class="link-icon">🎬</div>
+          <div class="link-info">
+            <div class="link-name">Luxury Clips — Pack 1</div>
+            <div class="link-desc">4K cinematic · Commercial license</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1DHYjtPCOqJIojzfpSlL-rzMYGYbSYRBT?usp=drive_link" target="_blank">
+          <div class="link-icon">🎥</div>
+          <div class="link-info">
+            <div class="link-name">Luxury Clips — Pack 2</div>
+            <div class="link-desc">4K cinematic · Commercial license</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1LJfW3sygs9RsV7EhzTC3SDayCCXYtVvg?usp=drive_link" target="_blank">
+          <div class="link-icon">💎</div>
+          <div class="link-info">
+            <div class="link-name">Luxury Clips — Pack 3</div>
+            <div class="link-desc">4K cinematic · Commercial license</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1bRsZD-w9lVBdhBkhyeFR4ubn0G9IMxGc?usp=drive_link" target="_blank">
+          <div class="link-icon">🌟</div>
+          <div class="link-info">
+            <div class="link-name">Luxury Clips — Pack 4</div>
+            <div class="link-desc">4K cinematic · Commercial license</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1SrTh0WzVMTzNIVtjaPuI3bRl8kzqTSZl?usp=drive_link" target="_blank">
+          <div class="link-icon">🎞️</div>
+          <div class="link-info">
+            <div class="link-name">Luxury Clips — Pack 5</div>
+            <div class="link-desc">4K cinematic · Commercial license</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1UN2pOUoBfuFucTfp1Luiv7a0TzM5jIBt?usp=drive_link" target="_blank">
+          <div class="link-icon">🎨</div>
+          <div class="link-info">
+            <div class="link-name">Cartoon Animations & Quotes Pack</div>
+            <div class="link-desc">1,000+ animations · 600 quotes · 1,200 images</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a class="link-item" href="https://drive.google.com/drive/folders/1f1fb-bR8qgLaP44Nj-5La96dSheJTlxd?usp=drive_link" target="_blank">
+          <div class="link-icon">📘</div>
+          <div class="link-info">
+            <div class="link-name">Blueprint to Go Viral</div>
+            <div class="link-desc">Your complete viral strategy guide</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO ACCESS -->
+  <div class="steps">
+    <div class="steps-title">📋 How to Access Your Content</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Make sure you're signed in</strong> to your Google account before clicking any link.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Click the link</strong> for the folder you want to access.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Click "Request Access"</strong> on the Google Drive page.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text"><strong>We'll approve your request</strong> within a few hours and you'll get an email notification.</div>
+    </div>
+  </div>
+
+  <p class="footer-note">© 2025 Unhinged Economics · Questions? Contact us anytime.</p>
+
+</div>
+
+<script>
+  const BADGE_NAMES = {
+    starter: '⚡ Starter Pack',
+    pro:     '🚀 Pro Viral Vault',
+    elite:   '👑 Elite License'
+  };
+
+  // Read plan ONLY from URL — no switching allowed
+  const params = new URLSearchParams(window.location.search);
+  const urlPlan = params.get('plan');
+  const activePlan = (urlPlan && ['starter','pro','elite'].includes(urlPlan)) ? urlPlan : 'pro';
+
+  // Show only the correct plan section
+  document.getElementById('plan-' + activePlan).classList.add('active');
+
+  // Update badge label
+  document.getElementById('badge-label').textContent = BADGE_NAMES[activePlan];
+</script>
+</body>
+</html>

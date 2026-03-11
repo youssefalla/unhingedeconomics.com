@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Unhinged Economics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --bg: #08010f;
+      --cyan: #FF0080;
+      --cyan2: #E8006A;
+      --blue: #8B00FF;
+      --white: #ffffff;
+      --muted: #a19bb0;
+      --glass: rgba(255,0,128,0.04);
+      --glass-border: rgba(255,0,128,0.12);
+      --glass-hover: rgba(255,0,128,0.08);
+    }
+
+    html, body { 
+      scroll-behavior: smooth; 
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── ANIMATED BACKGROUND ── */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(100px); opacity: 0.35;
+      animation: drift 20s ease-in-out infinite;
+    }
+    .orb1 { width:600px; height:600px; background:radial-gradient(circle,#8B00FF,transparent); top:-200px; left:-200px; animation-delay:0s; }
+    .orb2 { width:500px; height:500px; background:radial-gradient(circle,#C040FF,transparent); top:30%; right:-150px; animation-delay:-7s; }
+    .orb3 { width:400px; height:400px; background:radial-gradient(circle,#FF0080,transparent); bottom:10%; left:20%; animation-delay:-14s; }
+    .orb4 { width:300px; height:300px; background:radial-gradient(circle,#E8006A,transparent); bottom:-100px; right:30%; animation-delay:-10s; }
+    
+    @keyframes drift {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(40px,-60px) scale(1.08); }
+      66% { transform: translate(-30px,40px) scale(0.95); }
+    }
+
+    .grid-overlay {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,0,128,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,0,128,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(8,1,15,0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255,0,128,0.1);
+      padding: 18px 0;
+    }
+    nav .inner { max-width:1000px; margin:0 auto; padding:0 28px; display:flex; justify-content:space-between; align-items:center; }
+    .logo { display:flex; align-items:center; }
+
+    /* ── CONTENT ── */
+    .container {
+      max-width: 800px; 
+      margin: auto; 
+      padding: 120px 28px; 
+      position: relative; 
+      z-index: 1;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 60px 40px;
+      width: 100%;
+    }
+
+    h1, h2, .logo { font-family: 'Syne', sans-serif; }
+    
+    h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .grad-cyan { background: linear-gradient(135deg, #FF0080, #8B00FF); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+    p.subtitle {
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .email-box {
+      display: inline-block;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 24px 48px;
+      border-radius: 16px;
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+
+    .email-box a {
+      color: #FF0080;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .email-box:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,0,128,0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(255,0,128,0.15);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 40px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .back-link:hover {
+      color: #FF0080;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,0,128,0.1);
+      padding: 60px 20px; text-align: center;
+      color: var(--muted); font-size: 13px;
+      position: relative; z-index: 1;
+    }
+    
+    @media(max-width:640px) {
+      nav { padding: 16px 0; }
+      nav .inner { padding: 0 20px; }
+      .logo img { height: 28px !important; }
+      .container { padding: 60px 20px; }
+      .glass { padding: 40px 24px; }
+      .email-box { font-size: 18px; padding: 20px; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BG -->
+<div class="bg-canvas">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+</div>
+<div class="grid-overlay"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <div class="logo">
+      <a href="index.html">
+        <img src="download.png" alt="Unhinged Economics Logo" style="height: 36px; object-fit: contain;">
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<main class="container">
+  <div class="glass">
+    <h1>Get in <span class="grad-cyan">Touch</span></h1>
+    <p class="subtitle">Have a question or need support with your vault access? Our team is available to help.</p>
+    
+    <div class="email-box">
+      <a href="mailto:contact@unhingedeconomics.com">contact@unhingedeconomics.com</a>
+    </div>
+    
+    <div>
+      <a href="index.html" class="back-link">← Return to Homepage</a>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Unhinged Economics</p>
+</footer>
+
+</body>
+</html>
